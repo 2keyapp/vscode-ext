@@ -1,0 +1,11 @@
+[package]
+name = "os20-app"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "OS20 application code embedded in the Workbench (no 2key or VS Code types here)"
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
