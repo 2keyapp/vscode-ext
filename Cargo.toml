@@ -1,0 +1,27 @@
+[workspace]
+resolver = "2"
+members = ["crates/os20-sidecar", "crates/os20-app"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+rust-version = "1.80"
+
+[workspace.dependencies]
+# 2key Rust SDK, pinned. Bump all three together.
+dp-rust = { git = "https://github.com/2keyapp/2key-core-sdk", rev = "afc8ad4533d74ac6f0f66675f7f42f4f80b1ced8" }
+dp-rust-sdk = { git = "https://github.com/2keyapp/2key-core-sdk", rev = "afc8ad4533d74ac6f0f66675f7f42f4f80b1ced8" }
+two-key-core = { git = "https://github.com/2keyapp/2key-core-sdk", rev = "afc8ad4533d74ac6f0f66675f7f42f4f80b1ced8" }
+
+os20-app = { path = "crates/os20-app" }
+base64 = "0.22"
+ed25519-dalek = { version = "2", features = ["pkcs8", "pem", "rand_core"] }
+rand_core = { version = "0.6", features = ["getrandom"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+thiserror = "2"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "io-std", "io-util", "time"] }
+url = "2"

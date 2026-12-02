@@ -1,0 +1,62 @@
+{
+	"name": "os20-workbench",
+	"displayName": "OS20 Workbench",
+	"description": "OS20 Engineering Workbench. Licensing, sign-in and permissions through 2key.",
+	"version": "0.1.0",
+	"publisher": "2key",
+	"license": "Apache-2.0",
+	"repository": { "type": "git", "url": "https://github.com/2keyapp/vscode-ext" },
+	"engines": { "vscode": "^1.90.0" },
+	"categories": ["Other"],
+	"main": "./out/extension.js",
+	"activationEvents": ["onStartupFinished", "onUri"],
+	"contributes": {
+		"commands": [
+			{ "command": "os20.status", "title": "OS20: Show Account and Licence" },
+			{ "command": "os20.signIn", "title": "OS20: Sign In" },
+			{ "command": "os20.signOut", "title": "OS20: Sign Out" },
+			{ "command": "os20.getLicence", "title": "OS20: Get a Licence" },
+			{ "command": "os20.pasteLicence", "title": "OS20: Paste a Licence" },
+			{ "command": "os20.registerMachine", "title": "OS20: Register This Machine" },
+			{ "command": "os20.refreshMachine", "title": "OS20: Check Machine Approval" },
+			{ "command": "os20.checkPermission", "title": "OS20: Check a Permission" },
+			{ "command": "os20.hello", "title": "OS20: Hello Workbench" }
+		],
+		"configuration": {
+			"title": "OS20",
+			"properties": {
+				"os20.billingUrl": {
+					"type": "string",
+					"default": "https://os20.t.2key.app",
+					"description": "2key billing for OS20 (sign-in, portal and licences)."
+				},
+				"os20.licencePublicKeyFile": {
+					"type": "string",
+					"default": "",
+					"description": "PEM file with the billing licence public key. Empty: the key bundled with the extension."
+				},
+				"os20.signInProvider": {
+					"type": "string",
+					"default": "google",
+					"description": "Browser sign-in provider configured on billing (google, microsoft, apple)."
+				},
+				"os20.sidecarPath": {
+					"type": "string",
+					"default": "",
+					"description": "Development only: path to an os20-sidecar binary instead of the bundled one."
+				}
+			}
+		}
+	},
+	"scripts": {
+		"compile": "tsc -p .",
+		"watch": "tsc -watch -p .",
+		"package": "vsce package"
+	},
+	"devDependencies": {
+		"@types/node": "^20.0.0",
+		"@types/vscode": "^1.90.0",
+		"@vscode/vsce": "^3.0.0",
+		"typescript": "^5.6.0"
+	}
+}

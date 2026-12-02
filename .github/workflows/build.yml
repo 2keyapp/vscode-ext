@@ -1,0 +1,55 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+      - run: cargo fmt --check
+      - run: cargo clippy --all-targets -- -D warnings
+      - run: cargo test
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci && npm run compile
+        working-directory: extension
+
+  package:
+    needs: test
+    strategy:
+      matrix:
+        include:
+          - { os: ubuntu-latest, rust: x86_64-unknown-linux-gnu, vsce: linux-x64 }
+          - { os: macos-latest, rust: aarch64-apple-darwin, vsce: darwin-arm64 }
+          - { os: macos-latest, rust: x86_64-apple-darwin, vsce: darwin-x64 }
+          - { os: windows-latest, rust: x86_64-pc-windows-msvc, vsce: win32-x64 }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.rust }}
+      - shell: bash
+        run: scripts/build-sidecar.sh ${{ matrix.rust }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - shell: bash
+        working-directory: extension
+        run: |
+          npm ci
+          npm run compile
+          npx vsce package --target ${{ matrix.vsce }} --out ../os20-workbench-${{ matrix.vsce }}.vsix
+      - uses: actions/upload-artifact@v4
+        with:
+          name: os20-workbench-${{ matrix.vsce }}
+          path: os20-workbench-${{ matrix.vsce }}.vsix

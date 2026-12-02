@@ -1,0 +1,995 @@
+{
+	"generation": 1,
+	"serviceId": "os20",
+	"actions": [
+		{
+			"action": "read",
+			"description": "Read resource content/metadata"
+		},
+		{
+			"action": "discover",
+			"description": "Discover existence without full content"
+		},
+		{
+			"action": "relation.read",
+			"description": "Read graph edges (distinct from node read)"
+		},
+		{
+			"action": "property.read",
+			"description": "Read element properties"
+		},
+		{
+			"action": "create",
+			"description": "Create resource"
+		},
+		{
+			"action": "modify",
+			"description": "Modify resource (does not imply approve, sign, publish, or delegate)"
+		},
+		{
+			"action": "modify.create",
+			"description": "Create sub-resource"
+		},
+		{
+			"action": "modify.update",
+			"description": "Update existing resource"
+		},
+		{
+			"action": "modify.delete",
+			"description": "Delete resource"
+		},
+		{
+			"action": "propose",
+			"description": "Propose a change (AI agent); not adopt/approve"
+		},
+		{
+			"action": "execute",
+			"description": "Execute simulation/tooling"
+		},
+		{
+			"action": "import",
+			"description": "Import external content"
+		},
+		{
+			"action": "export",
+			"description": "Export content"
+		},
+		{
+			"action": "derive",
+			"description": "Create derived artifact"
+		},
+		{
+			"action": "override",
+			"description": "Override inherited value"
+		},
+		{
+			"action": "review",
+			"description": "Review without final approval"
+		},
+		{
+			"action": "approve",
+			"description": "Approve change/release"
+		},
+		{
+			"action": "reject",
+			"description": "Reject change/release"
+		},
+		{
+			"action": "attest",
+			"description": "Attest to claim/evidence"
+		},
+		{
+			"action": "sign",
+			"description": "Cryptographic signature on release/attestation"
+		},
+		{
+			"action": "publish",
+			"description": "Publish to broader visibility/environment"
+		},
+		{
+			"action": "unpublish",
+			"description": "Withdraw from public/partner visibility"
+		},
+		{
+			"action": "deprecate",
+			"description": "Mark deprecated"
+		},
+		{
+			"action": "archive",
+			"description": "Archive immutable record"
+		},
+		{
+			"action": "disclosure.promote",
+			"description": "Increase visibility level"
+		},
+		{
+			"action": "disclosure.demote",
+			"description": "Decrease visibility level"
+		},
+		{
+			"action": "lifecycle.submit_review",
+			"description": "Transition → review"
+		},
+		{
+			"action": "lifecycle.approve",
+			"description": "Transition → approved"
+		},
+		{
+			"action": "lifecycle.release",
+			"description": "Transition → released"
+		},
+		{
+			"action": "lifecycle.publish",
+			"description": "Transition → published"
+		},
+		{
+			"action": "lifecycle.deprecate",
+			"description": "Transition → deprecated"
+		},
+		{
+			"action": "lifecycle.archive",
+			"description": "Transition → archived"
+		},
+		{
+			"action": "relation.link",
+			"description": "Create typed relation edge"
+		},
+		{
+			"action": "relation.unlink",
+			"description": "Remove typed relation edge"
+		},
+		{
+			"action": "relation.approve",
+			"description": "Approve cross-domain relation"
+		},
+		{
+			"action": "namespace.read",
+			"description": "Read namespace metadata"
+		},
+		{
+			"action": "namespace.create",
+			"description": "Create sub-namespace"
+		},
+		{
+			"action": "namespace.manage",
+			"description": "Manage namespace settings"
+		},
+		{
+			"action": "namespace.delegate",
+			"description": "Delegate namespace authority"
+		},
+		{
+			"action": "namespace.transfer",
+			"description": "Transfer namespace ownership"
+		},
+		{
+			"action": "organization.manage",
+			"description": "Manage organization"
+		},
+		{
+			"action": "organization.policy.manage",
+			"description": "Manage organization AuthZ policies"
+		},
+		{
+			"action": "organization.ca.manage",
+			"description": "Manage organization CA"
+		},
+		{
+			"action": "package.read",
+			"description": "Read package metadata"
+		},
+		{
+			"action": "package.release",
+			"description": "Create immutable release"
+		},
+		{
+			"action": "package.publish",
+			"description": "Publish package to registry/environment"
+		},
+		{
+			"action": "package.sign",
+			"description": "Sign release manifest"
+		},
+		{
+			"action": "delegation.grant",
+			"description": "Issue delegated capability"
+		},
+		{
+			"action": "delegation.revoke",
+			"description": "Revoke delegated capability"
+		},
+		{
+			"action": "administer",
+			"description": "Administrative operations"
+		},
+		{
+			"action": "admin.invite",
+			"description": "Invite interim admin identity"
+		},
+		{
+			"action": "cert.issue",
+			"description": "Sign downstream capability credentials"
+		},
+		{
+			"action": "entity.read",
+			"description": "Read entity control-plane metadata"
+		},
+		{
+			"action": "machine.bind",
+			"description": "Occupy a machine principal (CI / bot / agent)"
+		},
+		{
+			"action": "seat.bind",
+			"description": "Bind permanent machine seat in Billing"
+		}
+	],
+	"scopeDimensions": [
+		{
+			"dimension": "entity",
+			"algebra": "exact"
+		},
+		{
+			"dimension": "org",
+			"algebra": "path_prefix"
+		},
+		{
+			"dimension": "resource",
+			"algebra": "path_prefix"
+		},
+		{
+			"dimension": "semantic",
+			"algebra": "set"
+		},
+		{
+			"dimension": "relation",
+			"algebra": "set"
+		},
+		{
+			"dimension": "lifecycle",
+			"algebra": "set"
+		},
+		{
+			"dimension": "visibility",
+			"algebra": "set"
+		},
+		{
+			"dimension": "version",
+			"algebra": "semver"
+		},
+		{
+			"dimension": "environment",
+			"algebra": "set"
+		}
+	],
+	"profiles": [
+		{
+			"profile": "organization_owner",
+			"permissions": [
+				{
+					"action": "organization.manage",
+					"scope": {
+						"org": ""
+					},
+					"delegable": true
+				},
+				{
+					"action": "organization.policy.manage",
+					"scope": {
+						"org": ""
+					},
+					"delegable": true
+				},
+				{
+					"action": "organization.ca.manage",
+					"scope": {
+						"org": ""
+					},
+					"delegable": true
+				},
+				{
+					"action": "namespace.read",
+					"scope": {
+						"org": ""
+					},
+					"delegable": true
+				},
+				{
+					"action": "namespace.create",
+					"scope": {
+						"org": ""
+					},
+					"delegable": true
+				},
+				{
+					"action": "namespace.manage",
+					"scope": {
+						"org": ""
+					},
+					"delegable": true
+				},
+				{
+					"action": "namespace.delegate",
+					"scope": {
+						"org": ""
+					},
+					"delegable": true
+				},
+				{
+					"action": "namespace.transfer",
+					"scope": {
+						"org": ""
+					},
+					"delegable": true
+				},
+				{
+					"action": "delegation.grant",
+					"scope": {
+						"org": ""
+					},
+					"delegable": true
+				},
+				{
+					"action": "delegation.revoke",
+					"scope": {
+						"org": ""
+					},
+					"delegable": true
+				},
+				{
+					"action": "admin.invite",
+					"scope": {},
+					"delegable": true
+				},
+				{
+					"action": "cert.issue",
+					"scope": {
+						"org": ""
+					},
+					"delegable": true
+				},
+				{
+					"action": "entity.read",
+					"scope": {},
+					"delegable": true
+				},
+				{
+					"action": "machine.bind",
+					"scope": {
+						"org": ""
+					},
+					"delegable": true
+				},
+				{
+					"action": "seat.bind",
+					"scope": {},
+					"delegable": true
+				},
+				{
+					"action": "read",
+					"scope": {
+						"org": ""
+					},
+					"delegable": true
+				},
+				{
+					"action": "modify",
+					"scope": {
+						"org": ""
+					},
+					"delegable": true
+				},
+				{
+					"action": "approve",
+					"scope": {
+						"org": ""
+					},
+					"delegable": true
+				},
+				{
+					"action": "publish",
+					"scope": {
+						"org": ""
+					},
+					"delegable": true
+				},
+				{
+					"action": "package.publish",
+					"scope": {
+						"org": ""
+					},
+					"delegable": true
+				},
+				{
+					"action": "package.sign",
+					"scope": {
+						"org": ""
+					},
+					"delegable": true
+				}
+			]
+		},
+		{
+			"profile": "package_maintainer",
+			"permissions": [
+				{
+					"action": "read",
+					"scope": {
+						"org": "",
+						"resource": ""
+					},
+					"delegable": false
+				},
+				{
+					"action": "modify",
+					"scope": {
+						"org": "",
+						"resource": "",
+						"lifecycle": [
+							"draft",
+							"working"
+						]
+					},
+					"delegable": false
+				},
+				{
+					"action": "review",
+					"scope": {
+						"org": "",
+						"resource": ""
+					},
+					"delegable": false
+				},
+				{
+					"action": "package.release",
+					"scope": {
+						"org": "",
+						"resource": ""
+					},
+					"delegable": false
+				},
+				{
+					"action": "relation.link",
+					"scope": {
+						"org": "",
+						"resource": "",
+						"relation": [
+							"kerml:specializes",
+							"kerml:extends",
+							"os20:specifies",
+							"os20:implements",
+							"os20:satisfies",
+							"os20:validates",
+							"os20:verifies",
+							"os20:derivedFrom",
+							"os20:manufacturedAs",
+							"os20:simulates",
+							"os20:replaces",
+							"os20:supersedes",
+							"os20:composes",
+							"os20:references",
+							"os20:dependsOn"
+						]
+					},
+					"delegable": false
+				},
+				{
+					"action": "relation.unlink",
+					"scope": {
+						"org": "",
+						"resource": "",
+						"relation": [
+							"kerml:specializes",
+							"kerml:extends",
+							"os20:specifies",
+							"os20:implements",
+							"os20:satisfies",
+							"os20:validates",
+							"os20:verifies",
+							"os20:derivedFrom",
+							"os20:manufacturedAs",
+							"os20:simulates",
+							"os20:replaces",
+							"os20:supersedes",
+							"os20:composes",
+							"os20:references",
+							"os20:dependsOn"
+						]
+					},
+					"delegable": false
+				}
+			]
+		},
+		{
+			"profile": "geometry_engineer",
+			"permissions": [
+				{
+					"action": "read",
+					"scope": {
+						"org": ""
+					},
+					"delegable": false
+				},
+				{
+					"action": "modify",
+					"scope": {
+						"org": "",
+						"resource": "",
+						"semantic": [
+							"urn:os20:semantic:geometry"
+						],
+						"lifecycle": [
+							"draft",
+							"working"
+						]
+					},
+					"delegable": false
+				},
+				{
+					"action": "review",
+					"scope": {
+						"org": "",
+						"resource": "",
+						"semantic": [
+							"urn:os20:semantic:geometry"
+						]
+					},
+					"delegable": false
+				}
+			]
+		},
+		{
+			"profile": "simulation_engineer",
+			"permissions": [
+				{
+					"action": "read",
+					"scope": {
+						"org": ""
+					},
+					"delegable": false
+				},
+				{
+					"action": "modify",
+					"scope": {
+						"org": "",
+						"resource": "",
+						"semantic": [
+							"urn:os20:semantic:simulation",
+							"urn:os20:semantic:simulation:cfd",
+							"urn:os20:semantic:simulation:fea",
+							"urn:os20:semantic:simulation:thermal"
+						],
+						"lifecycle": [
+							"draft",
+							"working"
+						]
+					},
+					"delegable": true
+				},
+				{
+					"action": "execute",
+					"scope": {
+						"org": "",
+						"resource": "",
+						"semantic": [
+							"urn:os20:semantic:simulation"
+						]
+					},
+					"delegable": true
+				},
+				{
+					"action": "approve",
+					"scope": {
+						"org": "",
+						"resource": "",
+						"semantic": [
+							"urn:os20:semantic:simulation"
+						]
+					},
+					"delegable": false
+				}
+			]
+		},
+		{
+			"profile": "validation_engineer",
+			"permissions": [
+				{
+					"action": "read",
+					"scope": {
+						"org": ""
+					},
+					"delegable": false
+				},
+				{
+					"action": "review",
+					"scope": {
+						"org": "",
+						"resource": "",
+						"semantic": [
+							"urn:os20:semantic:validation",
+							"urn:os20:semantic:verification"
+						]
+					},
+					"delegable": false
+				},
+				{
+					"action": "approve",
+					"scope": {
+						"org": "",
+						"resource": "",
+						"semantic": [
+							"urn:os20:semantic:validation"
+						]
+					},
+					"delegable": false
+				},
+				{
+					"action": "attest",
+					"scope": {
+						"org": "",
+						"resource": "",
+						"semantic": [
+							"urn:os20:semantic:validation"
+						]
+					},
+					"delegable": false
+				}
+			]
+		},
+		{
+			"profile": "release_manager",
+			"permissions": [
+				{
+					"action": "read",
+					"scope": {
+						"org": ""
+					},
+					"delegable": false
+				},
+				{
+					"action": "review",
+					"scope": {
+						"org": ""
+					},
+					"delegable": false
+				},
+				{
+					"action": "approve",
+					"scope": {
+						"org": ""
+					},
+					"delegable": false
+				},
+				{
+					"action": "lifecycle.release",
+					"scope": {
+						"org": "",
+						"resource": ""
+					},
+					"delegable": false
+				},
+				{
+					"action": "lifecycle.publish",
+					"scope": {
+						"org": "",
+						"resource": ""
+					},
+					"delegable": false
+				},
+				{
+					"action": "disclosure.promote",
+					"scope": {
+						"org": "",
+						"resource": "",
+						"visibility": [
+							"internal",
+							"partner",
+							"restricted-external",
+							"public"
+						]
+					},
+					"delegable": false
+				},
+				{
+					"action": "package.publish",
+					"scope": {
+						"org": "",
+						"resource": "",
+						"environment": [
+							"staging",
+							"production",
+							"public-registry"
+						]
+					},
+					"delegable": false
+				}
+			]
+		},
+		{
+			"profile": "release_bot",
+			"permissions": [
+				{
+					"action": "package.release",
+					"scope": {
+						"org": "",
+						"resource": "",
+						"environment": [
+							"production",
+							"public-registry"
+						]
+					},
+					"delegable": false
+				},
+				{
+					"action": "package.publish",
+					"scope": {
+						"org": "",
+						"resource": "",
+						"environment": [
+							"production",
+							"public-registry"
+						]
+					},
+					"delegable": false
+				},
+				{
+					"action": "package.sign",
+					"scope": {
+						"org": "",
+						"resource": "",
+						"environment": [
+							"production",
+							"public-registry"
+						]
+					},
+					"delegable": false
+				},
+				{
+					"action": "lifecycle.release",
+					"scope": {
+						"org": "",
+						"resource": ""
+					},
+					"delegable": false
+				},
+				{
+					"action": "lifecycle.publish",
+					"scope": {
+						"org": "",
+						"resource": ""
+					},
+					"delegable": false
+				}
+			]
+		},
+		{
+			"profile": "ci_service",
+			"permissions": [
+				{
+					"action": "read",
+					"scope": {
+						"org": "",
+						"resource": ""
+					},
+					"delegable": false
+				},
+				{
+					"action": "execute",
+					"scope": {
+						"org": "",
+						"resource": "",
+						"environment": [
+							"development",
+							"test",
+							"staging"
+						]
+					},
+					"delegable": false
+				},
+				{
+					"action": "package.publish",
+					"scope": {
+						"org": "",
+						"resource": "",
+						"environment": [
+							"staging"
+						]
+					},
+					"delegable": false
+				},
+				{
+					"action": "delegation.grant",
+					"scope": {},
+					"delegable": false,
+					"effect": "deny"
+				},
+				{
+					"action": "package.sign",
+					"scope": {},
+					"delegable": false,
+					"effect": "deny"
+				}
+			]
+		},
+		{
+			"profile": "ai_engineering_agent",
+			"permissions": [
+				{
+					"action": "read",
+					"scope": {
+						"org": "",
+						"resource": ""
+					},
+					"delegable": false
+				},
+				{
+					"action": "propose",
+					"scope": {
+						"org": "",
+						"resource": "",
+						"semantic": [
+							"urn:os20:semantic:behaviour",
+							"urn:os20:semantic:design"
+						],
+						"lifecycle": [
+							"draft",
+							"working"
+						]
+					},
+					"delegable": false
+				},
+				{
+					"action": "execute",
+					"scope": {
+						"org": "",
+						"resource": "",
+						"semantic": [
+							"urn:os20:semantic:simulation"
+						]
+					},
+					"delegable": false
+				},
+				{
+					"action": "approve",
+					"scope": {},
+					"delegable": false,
+					"effect": "deny"
+				},
+				{
+					"action": "attest",
+					"scope": {},
+					"delegable": false,
+					"effect": "deny"
+				},
+				{
+					"action": "sign",
+					"scope": {},
+					"delegable": false,
+					"effect": "deny"
+				},
+				{
+					"action": "package.sign",
+					"scope": {},
+					"delegable": false,
+					"effect": "deny"
+				},
+				{
+					"action": "package.publish",
+					"scope": {},
+					"delegable": false,
+					"effect": "deny"
+				},
+				{
+					"action": "publish",
+					"scope": {},
+					"delegable": false,
+					"effect": "deny"
+				},
+				{
+					"action": "delegation.grant",
+					"scope": {},
+					"delegable": false,
+					"effect": "deny"
+				}
+			]
+		},
+		{
+			"profile": "supplier_engineer",
+			"permissions": [
+				{
+					"action": "read",
+					"scope": {
+						"org": "",
+						"resource": "",
+						"semantic": [
+							"urn:os20:semantic:requirements",
+							"urn:os20:semantic:documentation"
+						],
+						"visibility": [
+							"partner"
+						]
+					},
+					"delegable": false
+				},
+				{
+					"action": "property.read",
+					"scope": {
+						"org": "",
+						"resource": "",
+						"semantic": [
+							"urn:os20:semantic:geometry"
+						],
+						"visibility": [
+							"partner"
+						]
+					},
+					"delegable": false
+				},
+				{
+					"action": "modify",
+					"scope": {
+						"org": "",
+						"resource": "",
+						"semantic": [
+							"urn:os20:semantic:compliance"
+						],
+						"visibility": [
+							"partner"
+						],
+						"lifecycle": [
+							"draft",
+							"working"
+						]
+					},
+					"delegable": false
+				}
+			]
+		},
+		{
+			"profile": "auditor",
+			"permissions": [
+				{
+					"action": "read",
+					"scope": {
+						"org": "",
+						"resource": ""
+					},
+					"delegable": false
+				},
+				{
+					"action": "discover",
+					"scope": {
+						"org": "",
+						"resource": ""
+					},
+					"delegable": false
+				},
+				{
+					"action": "relation.read",
+					"scope": {
+						"org": "",
+						"resource": ""
+					},
+					"delegable": false
+				},
+				{
+					"action": "modify",
+					"scope": {},
+					"delegable": false,
+					"effect": "deny"
+				},
+				{
+					"action": "approve",
+					"scope": {},
+					"delegable": false,
+					"effect": "deny"
+				},
+				{
+					"action": "publish",
+					"scope": {},
+					"delegable": false,
+					"effect": "deny"
+				}
+			]
+		}
+	]
+}

@@ -1,0 +1,30 @@
+[package]
+name = "os20-sidecar"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "OS20 Workbench helper process: 2key AuthN, licence and AuthZ for the VS Code extension"
+
+[[bin]]
+name = "os20-sidecar"
+path = "src/main.rs"
+
+[dependencies]
+dp-rust.workspace = true
+dp-rust-sdk.workspace = true
+two-key-core.workspace = true
+os20-app.workspace = true
+base64.workspace = true
+ed25519-dalek.workspace = true
+rand_core.workspace = true
+reqwest.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+url.workspace = true
+
+[dev-dependencies]
+tempfile = "3"
