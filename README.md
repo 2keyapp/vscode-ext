@@ -41,7 +41,7 @@ Install the VSIX with **Extensions → … → Install from VSIX**.
 | OS20: Hello Workbench | Sample OS20 command, gated by the licence |
 | OS20: Show Account and Licence | Everything the helper knows |
 
-Settings: `os20.billingUrl` (default `https://os20.t.2key.app`),
+Settings: `os20.billingUrl` (default `https://os20-billing.t.2key.app`),
 `os20.licencePublicKeyFile`, `os20.signInProvider`, `os20.sidecarPath` (dev).
 
 ## Adding OS20 code

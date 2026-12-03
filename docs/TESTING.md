@@ -1,7 +1,7 @@
 # Testing against a local OS20 billing
 
 How the skeleton was tested on 2026-12-02, and how to repeat it. Everything
-runs on one machine; nothing touches os20.t.2key.app.
+runs on one machine; nothing touches os20-billing.t.2key.app.
 
 ## Setup
 

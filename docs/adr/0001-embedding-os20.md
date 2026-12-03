@@ -8,7 +8,7 @@ OS20 feature lands.
 OS20 wants its application code inside a VS Code extension. The request was
 "preferably all code in Rust", using the 2key Rust SDK for client-side AuthN
 and AuthZ, sold as a US$25/month or US$250/year per-user subscription from a
-dedicated OS20 billing instance (`os20.t.2key.app`).
+dedicated OS20 billing instance (`os20-billing.t.2key.app`).
 
 Constraints that shape the design:
 
