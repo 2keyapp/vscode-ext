@@ -113,7 +113,14 @@ global storage for the extension.
 ## Consequences
 
 - One native build per platform; CI matrix builds four VSIX files.
+- **Where a person's OS20 grants come from:** the machine credential. When the
+  org owner approves this install's machine request with an OS20 profile
+  (`dp-cli csr approve --grants <catalog> --profile <name> --scope org=@acme`),
+  billing checks the grants fit the owner's and the credential carries them;
+  `machine.refresh` pulls it and `authz.check` uses it. Without a profile the
+  machine only gets `machine.connect`.
 - What the OS20 billing instance must provide: device links that accept a
   signed `return` URI and a portal that hands the licence back to it, and
   `vscode://` allowed as a sign-in callback scheme. The extension also needs
-  that instance's licence public key (`extension/assets/licence-public.pem`).
+  that instance's licence public key (`extension/assets/licence-public.pem`),
+  and it must check credentials against the OS20 AuthZ catalog.

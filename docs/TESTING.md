@@ -6,8 +6,9 @@ runs on one machine; nothing touches os20.t.2key.app.
 ## Setup
 
 A local OS20 billing instance (billing server, portal, the OS20 catalog and
-Stripe in test mode) run by the 2key team, plus 2key's owner tool to approve
-machine requests. Point the extension at it with the settings below.
+Stripe in test mode) run by the 2key team, plus 2key's owner tool (`dp-cli`)
+to approve machine requests. Billing must check credentials against the OS20
+AuthZ catalog; the org owner's root grants must cover the OS20 actions. Point the extension at it with the settings below.
 
 ## Extension settings for local billing
 
@@ -31,7 +32,9 @@ machine requests. Point the extension at it with the settings below.
 | Same licence on another device key | refused, `LicenseDeviceMismatch` |
 | Tampered licence | refused, `LicenseInvalid` |
 | `machine.register` → owner `csr approve` → `machine.refresh` → `active`; endorsed cert verifies against the Platform root | pass (after giving the offering machine-seat capacity) |
-| Local AuthZ: profile allow, deny and explicit deny; machine credential grants only `machine.connect` | pass |
+| Local AuthZ: profile allow, deny and explicit deny | pass |
+| OS20 grants from billing (2026-12-03): owner approves the machine with `dp-cli csr approve --grants <os20 catalog> --profile package_maintainer --scope org=@acme --scope resource=@acme`; the credential carries those grants and the helper allows `modify` on `@acme/…` drafts, refuses released items, `@other`, `@acmex`, another entity and `package.publish` | pass |
+| Same with `--profile ci_service`: `package.publish` to staging allowed, production refused, `package.sign` refused with `EXPLICIT_DENY` | pass |
 | Compiled `extension.js` with a stand-in `vscode` API: activation, status bar, commands, deep links | pass |
 | Real VS Code window | not run |
 
