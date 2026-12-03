@@ -20,6 +20,6 @@ The status bar shows who is signed in and whether this device is licensed.
 
 | Setting | Default | Meaning |
 |---------|---------|---------|
-| `os20.billingUrl` | `https://os20.t.2key.app` | 2key billing for OS20 |
+| `os20.billingUrl` | `https://os20-billing.t.2key.app` | 2key billing for OS20 |
 | `os20.licencePublicKeyFile` | bundled key | PEM of billing's licence public key |
 | `os20.signInProvider` | `google` | Browser sign-in provider |

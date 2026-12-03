@@ -27,7 +27,7 @@
 			"properties": {
 				"os20.billingUrl": {
 					"type": "string",
-					"default": "https://os20.t.2key.app",
+					"default": "https://os20-billing.t.2key.app",
 					"description": "2key billing for OS20 (sign-in, portal and licences)."
 				},
 				"os20.licencePublicKeyFile": {

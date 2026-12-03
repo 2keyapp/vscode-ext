@@ -36,7 +36,7 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
 	sidecar = new Sidecar(
 		binary,
 		[
-			'--billing-url', cfg.get<string>('billingUrl') ?? 'https://os20.t.2key.app',
+			'--billing-url', cfg.get<string>('billingUrl') ?? 'https://os20-billing.t.2key.app',
 			'--state-dir', stateDir,
 			'--licence-key-file', keyFile,
 			'--licence-return-uri', await deepLink('license'),

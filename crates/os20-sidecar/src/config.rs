@@ -1,6 +1,6 @@
 //! Settings the extension passes on the command line. Nothing is compiled in
 //! except defaults, so one build serves the local test billing and
-//! os20.t.2key.app.
+//! os20-billing.t.2key.app.
 
 use std::path::PathBuf;
 
@@ -8,7 +8,7 @@ use crate::error::{Result, RpcError};
 
 #[derive(Debug, Clone)]
 pub struct Config {
-    /// Billing origin, e.g. `https://os20.t.2key.app` (no trailing slash).
+    /// Billing origin, e.g. `https://os20-billing.t.2key.app` (no trailing slash).
     pub billing_url: String,
     /// Where keys, session and licences live (VS Code global storage).
     pub state_dir: PathBuf,
